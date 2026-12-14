@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillDock — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: #111827;
+      --border: #1f293d;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --cyan: #06b6d4;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 6px;
+    }
+    p { margin-bottom: 14px; font-size: 0.95rem; color: #cbd5e1; }
+    ul { margin: 12px 0 16px 24px; color: #cbd5e1; font-size: 0.95rem; }
+    li { margin-bottom: 8px; }
+    strong { color: #f8fafc; font-weight: 600; }
+    code {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--cyan);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      font-family: monospace;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+    .highlight-box {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    .footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">Official Store Policy</span>
+      <h1>Privacy Policy for SkillDock</h1>
+      <p style="color: var(--text-muted);">Universal AI Skill Manager & Deployment Hub</p>
+      <div class="meta">
+        <div><strong>Effective Date:</strong> November 30, 2026</div>
+        <div><strong>Last Updated:</strong> November 30, 2026</div>
+        <div><strong>Application ID:</strong> com.skilldock.app</div>
+        <div><strong>Developer:</strong> DeadLight007</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Core Privacy Guarantee:</strong> SkillDock is an offline-first, local developer tool. It collects <strong>zero personal data, zero telemetry, and zero source code</strong>. All skill configurations remain exclusively on your device.
+    </div>
+
+    <h2>1. Introduction & Scope</h2>
+    <p>This Privacy Policy outlines the privacy and data handling practices of the <strong>SkillDock</strong> desktop application for Microsoft Windows. SkillDock allows developers to manage, inspect, and deploy AI skills across coding agents (such as Google Antigravity, Claude Code, Cursor AI, Windsurf, Cline, Codex, and Copilot).</p>
+
+    <h2>2. Data Collection (Zero Telemetry)</h2>
+    <p>SkillDock does not collect, record, transmit, or share any personal information. Specifically:</p>
+    <ul>
+      <li><strong>No Personal Information:</strong> We do not ask for or collect names, emails, billing details, phone numbers, or IP addresses.</li>
+      <li><strong>No Proprietary Code or Workspaces:</strong> SkillDock never inspects or sends your project repositories, source code files, or Git history anywhere.</li>
+      <li><strong>No AI Model Prompts or Outputs:</strong> We do not log or view your AI assistant conversations, prompts, or LLM interactions.</li>
+      <li><strong>No Analytics or Crash Reporting:</strong> The application does not contain analytics SDKs, trackers, cookies, or remote logging services.</li>
+    </ul>
+
+    <h2>3. Local File System & Operations</h2>
+    <p>All activities performed by SkillDock occur strictly on your local machine:</p>
+    <ul>
+      <li><strong>Local Skills Folders:</strong> SkillDock reads and writes only to agent skills folders (such as <code>~/.gemini/antigravity/skills</code>) and project directories you explicitly select.</li>
+      <li><strong>Local Loopback Service:</strong> The UI connects to a local helper running on <code>127.0.0.1:3456</code>. Network communication is isolated to your local workstation.</li>
+      <li><strong>Offline Functionality:</strong> SkillDock requires no internet connectivity to perform skill discovery, creation, or installation.</li>
+    </ul>
+
+    <h2>4. Windows Permissions & App Capabilities</h2>
+    <p>SkillDock requests standard Win32 execution privileges via <code>runFullTrust</code> and <code>localLoopback</code> to interact with user-chosen development directories and localhost. No hardware sensor permissions (camera, microphone, location) are used or requested.</p>
+
+    <h2>5. Compliance with Microsoft Store Policies</h2>
+    <p>This policy satisfies Section 10.5 of the Microsoft Store App Developer Agreement, the General Data Protection Regulation (GDPR), and the California Consumer Privacy Act (CCPA).</p>
+
+    <h2>6. Support & Contact Information</h2>
+    <p>For any inquiries regarding this policy or the application:</p>
+    <ul>
+      <li><strong>Email:</strong> privacy@skilldock.app</li>
+      <li><strong>Developer Support:</strong> support@skilldock.app</li>
+      <li><strong>Repository:</strong> <a href="https://github.com/skilldock/skilldock" style="color:var(--cyan);">https://github.com/skilldock/skilldock</a></li>
+    </ul>
+
+    <div class="footer">
+      &copy; 2026 SkillDock. All rights reserved.
+    </div>
+  </div>
+</body>
+</html>

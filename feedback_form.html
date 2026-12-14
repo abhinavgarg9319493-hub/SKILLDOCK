@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillDock - User Feedback Form</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --primary: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .form-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .header h1 { font-size: 24px; color: var(--primary); margin-bottom: 8px; }
+    .header p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    .radio-group { display: flex; gap: 16px; margin-top: 4px; }
+    .radio-group label { font-weight: normal; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .submit-btn {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.9; }
+    .success-msg { display: none; text-align: center; padding: 24px; color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="header">
+      <h1>SkillDock Feedback</h1>
+      <p>Thank you for trying out SkillDock! Please share your feedback to help us improve.</p>
+    </div>
+    <form id="feedbackForm" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>1. Did you successfully use SkillDock? *</label>
+        <div class="radio-group">
+          <label><input type="radio" name="success" value="yes" required> Yes</label>
+          <label><input type="radio" name="success" value="no"> No</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>2. How would you rate your experience? *</label>
+        <select name="rating" required>
+          <option value="">Select rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Great</option>
+          <option value="3">3 - Good</option>
+          <option value="2">2 - Fair</option>
+          <option value="1">1 - Poor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>3. Which feature did you find most useful?</label>
+        <input type="text" name="best_feature" placeholder="e.g. Speed, UI, automation...">
+      </div>
+      <div class="form-group">
+        <label>4. Did you experience any bugs or problems?</label>
+        <textarea name="bugs" placeholder="Please describe any issues encountered..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>5. What would you improve?</label>
+        <textarea name="improvements" placeholder="Suggestions, requested features..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>6. How likely are you to recommend SkillDock? (1-10) *</label>
+        <select name="recommend" required>
+          <option value="10">10 - Definitely</option>
+          <option value="9">9</option>
+          <option value="8">8</option>
+          <option value="7">7</option>
+          <option value="6">6</option>
+          <option value="5">5</option>
+          <option value="4">4</option>
+          <option value="3">3</option>
+          <option value="2">2</option>
+          <option value="1">1 - Unlikely</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
+    <div id="successMsg" class="success-msg">
+      <h2>🎉 Thank You!</h2>
+      <p>Your feedback has been recorded successfully.</p>
+    </div>
+  </div>
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('feedbackForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

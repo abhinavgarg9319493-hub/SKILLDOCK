@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default Theme: PORCELAIN (from code.html) */
+  :root,
+  [data-theme='porcelain'] {
+    --c-porcelain: 247 245 240;
+    --c-surface: 255 255 255;
+    --c-subtle: 242 241 236;
+    --c-hover: 233 231 224;
+    --c-primary: 55 48 163;
+    --c-on-primary: 255 255 255;
+    --c-primary-bg: 232 230 255;
+    --c-on-primary-bg: 30 27 75;
+    --c-emerald: 47 111 85;
+    --c-emerald-bg: 227 242 235;
+    --c-on-emerald-bg: 11 59 39;
+    --c-amber-bg: 254 243 199;
+    --c-on-amber-bg: 120 53 15;
+    --c-graphite: 27 28 25;
+    --c-stone: 95 94 91;
+    --c-stone-muted: 119 119 115;
+    --c-hairline: 228 226 221;
+    --c-hairline-strong: 200 198 194;
+
+    --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Theme: NOIR (Black & White Monochrome) */
+  [data-theme='noir'] {
+    --c-porcelain: 8 8 8;
+    --c-surface: 17 17 17;
+    --c-subtle: 24 24 24;
+    --c-hover: 36 36 36;
+    --c-primary: 255 255 255;
+    --c-on-primary: 8 8 8;
+    --c-primary-bg: 38 38 38;
+    --c-on-primary-bg: 255 255 255;
+    --c-emerald: 229 229 229;
+    --c-emerald-bg: 28 28 28;
+    --c-on-emerald-bg: 245 245 245;
+    --c-amber-bg: 36 36 36;
+    --c-on-amber-bg: 245 245 245;
+    --c-graphite: 245 245 245;
+    --c-stone: 163 163 163;
+    --c-stone-muted: 115 115 115;
+    --c-hairline: 38 38 38;
+    --c-hairline-strong: 64 64 64;
+  }
+
+  body {
+    @apply bg-porcelain text-graphite font-body min-h-screen overflow-x-hidden antialiased;
+  }
+}
+
+.editorial-shadow {
+  box-shadow: 0 1px 2px rgba(27, 28, 25, 0.04);
+}
+
+.modal-shadow {
+  box-shadow: 0 20px 44px -12px rgba(27, 28, 25, 0.16), 0 0 0 1px rgba(27, 28, 25, 0.06);
+}
+
+.card-elevate {
+  position: relative;
+  transition: transform 150ms var(--ease-enter), border-color 140ms ease-out, background-color 140ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-elevate:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.porcelain-scroll::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.porcelain-scroll::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+.porcelain-scroll::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-hairline-strong));
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-elevate,
+  .card-elevate:hover {
+    transform: none !important;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+}
