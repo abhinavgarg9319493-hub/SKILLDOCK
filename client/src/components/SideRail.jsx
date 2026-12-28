@@ -25,7 +25,13 @@ export const WORKSPACE_ITEMS = [
   { id: 'activity', label: 'Activity', icon: History },
 ];
 
-export default function SideRail({ activeView, onSelectView, onOpenPalette }) {
+export const GUEST_ALLOWED_VIEWS = new Set(['overview', 'explore']);
+
+export default function SideRail({ activeView, onSelectView, onOpenPalette, isGuest = false }) {
+  const visibleItems = isGuest
+    ? WORKSPACE_ITEMS.filter((item) => GUEST_ALLOWED_VIEWS.has(item.id))
+    : WORKSPACE_ITEMS;
+
   return (
     <aside
       aria-label="Primary navigation"
@@ -44,7 +50,7 @@ export default function SideRail({ activeView, onSelectView, onOpenPalette }) {
 
         {/* Primary Workspace Icons */}
         <nav className="flex flex-col items-center gap-1" aria-label="Workspaces">
-          {WORKSPACE_ITEMS.map((item) => {
+          {visibleItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
             return (

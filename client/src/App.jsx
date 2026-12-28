@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { createTimeline } from 'animejs';
-import SideRail, { WORKSPACE_ITEMS } from './components/SideRail';
+import SideRail, { WORKSPACE_ITEMS, GUEST_ALLOWED_VIEWS } from './components/SideRail';
 import Navbar from './components/Navbar';
+import AuthPage from './components/AuthPage';
+import ThreeBackground from './components/ThreeBackground';
 import CommandPaletteModal from './components/CommandPaletteModal';
 import AgentSelector from './components/AgentSelector';
 import LocalSkillsList from './components/LocalSkillsList';
@@ -34,15 +37,24 @@ import {
 } from './services/api';
 
 export default function App() {
-  // Navigation & Theme
+  // Navigation, Auth & Theme
+  const [authSession, setAuthSession] = useState(() => {
+    try {
+      const saved = localStorage.getItem('skilldock-auth');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const isGuest = authSession?.mode === 'guest';
   const [activeView, setActiveView] = useState('overview');
   const [importSubTab, setImportSubTab] = useState('upload');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('skilldock-theme') || 'porcelain';
+      return localStorage.getItem('skilldock-theme-v2') || 'noir';
     } catch {
-      return 'porcelain';
+      return 'noir';
     }
   });
 
@@ -79,11 +91,84 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('skilldock-theme', theme);
+      localStorage.setItem('skilldock-theme-v2', theme);
     } catch {
       // ignore
     }
   }, [theme]);
+
+  const handleThemeChange = (nextTheme, origin) => {
+    if (
+      typeof document === 'undefined' ||
+      typeof document.startViewTransition !== 'function' ||
+      prefersReducedMotion()
+    ) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const x = origin?.x ?? window.innerWidth / 2;
+    const y = origin?.y ?? 0;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 550,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
+  };
+
+  const handleAuthenticate = (session) => {
+    setAuthSession(session);
+    try {
+      localStorage.setItem('skilldock-auth', JSON.stringify(session));
+    } catch {
+      // ignore
+    }
+    if (session?.mode === 'guest' && !GUEST_ALLOWED_VIEWS.has(activeView)) {
+      setActiveView('overview');
+    } else {
+      setActiveView('overview');
+    }
+  };
+
+  const handleSignOut = () => {
+    setAuthSession(null);
+    setActiveView('overview');
+    try {
+      localStorage.removeItem('skilldock-auth');
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleSelectView = (viewId) => {
+    if (isGuest && !GUEST_ALLOWED_VIEWS.has(viewId)) {
+      showToast('Guest access is limited to Home and Explore. Sign in to unlock all sections.', 'error');
+      return;
+    }
+    setActiveView(viewId);
+  };
 
   // Global Cmd+K / Ctrl+K & Escape shortcut
   useEffect(() => {
@@ -407,13 +492,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-porcelain text-graphite flex">
+    <>
+      <ThreeBackground theme={theme} />
+      {!authSession ? (
+        <AuthPage
+          theme={theme}
+          onChangeTheme={handleThemeChange}
+          onAuthenticate={handleAuthenticate}
+        />
+      ) : (
+        <div className="relative z-10 min-h-screen w-full bg-porcelain/70 text-graphite flex">
       {/* 1. SLIM VERTICAL NAVIGATION RAIL (56px) */}
       <div ref={railRef} className="flex">
         <SideRail
           activeView={activeView}
-          onSelectView={setActiveView}
+          onSelectView={handleSelectView}
           onOpenPalette={() => setPaletteOpen(true)}
+          isGuest={isGuest}
         />
       </div>
 
@@ -428,7 +523,9 @@ export default function App() {
             onSyncAll={handleRefresh}
             onOpenPalette={() => setPaletteOpen(true)}
             theme={theme}
-            onChangeTheme={setTheme}
+            onChangeTheme={handleThemeChange}
+            authSession={authSession}
+            onSignOut={handleSignOut}
           />
         </div>
 
@@ -463,14 +560,14 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setActiveView('creator')}
+                    onClick={() => handleSelectView('creator')}
                     className="px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-md transition-colors duration-quiet-snap"
                   >
                     New Skill in Studio
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveView('explore')}
+                    onClick={() => handleSelectView('explore')}
                     className="px-4 py-2 rounded bg-surface border border-hairline hover:bg-surface-subtle text-graphite font-label text-label-md transition-colors duration-quiet-snap"
                   >
                     Browse Library
@@ -487,7 +584,7 @@ export default function App() {
                       <h2 className="font-headline text-headline-lg text-graphite">Docked Skills</h2>
                       <button
                         type="button"
-                        onClick={() => setActiveView('my-skills')}
+                        onClick={() => handleSelectView('my-skills')}
                         className="font-label text-label-md text-primary hover:underline"
                       >
                         View all {installedSkills.length}
@@ -857,9 +954,10 @@ export default function App() {
       <CommandPaletteModal
         isOpen={paletteOpen}
         onClose={() => setPaletteOpen(false)}
-        onNavigate={setActiveView}
+        onNavigate={handleSelectView}
         skills={installedSkills}
         onSelectSkill={(s) => handlePreview(s.installedPath)}
+        isGuest={isGuest}
       />
 
       {/* Preview Modal */}
@@ -891,6 +989,8 @@ export default function App() {
       {toast && (
         <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
       )}
-    </div>
+        </div>
+      )}
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, RefreshCw } from 'lucide-react';
+import { Search, RefreshCw, Sun, Moon, LogOut, LogIn } from 'lucide-react';
 
 export default function Navbar({
   workspaceTitle = 'Overview',
@@ -7,9 +7,12 @@ export default function Navbar({
   loading = false,
   onSyncAll,
   onOpenPalette,
-  theme = 'porcelain',
+  theme = 'noir',
   onChangeTheme,
+  authSession,
+  onSignOut,
 }) {
+  const isGuest = authSession?.mode === 'guest';
   return (
     <header className="h-[52px] shrink-0 bg-surface border-b border-hairline px-6 py-2 flex items-center justify-between gap-4">
       {/* Left: Workspace Breadcrumb & Tagline */}
@@ -40,34 +43,31 @@ export default function Navbar({
 
       {/* Right: Theme Toggle, Connected Status & Global Sync */}
       <div className="flex items-center gap-2 shrink-0">
-        <div
-          className="hidden sm:flex items-center p-0.5 rounded bg-surface-subtle border border-hairline"
-          role="group"
-          aria-label="Theme"
+        <button
+          type="button"
+          onClick={(e) => {
+            const nextTheme = theme === 'noir' ? 'porcelain' : 'noir';
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX || rect.left + rect.width / 2;
+            const y = e.clientY || rect.top + rect.height / 2;
+            onChangeTheme?.(nextTheme, { x, y });
+          }}
+          aria-label={theme === 'noir' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'noir' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface border border-hairline hover:bg-surface-subtle text-graphite transition-colors duration-quiet-snap"
         >
-          <button
-            type="button"
-            onClick={() => onChangeTheme?.('porcelain')}
-            className={`px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-quiet-snap ${
-              theme === 'porcelain'
-                ? 'bg-surface text-graphite editorial-shadow'
-                : 'text-stone-grey hover:text-graphite'
-            }`}
-          >
-            Porcelain
-          </button>
-          <button
-            type="button"
-            onClick={() => onChangeTheme?.('noir')}
-            className={`px-2 py-0.5 rounded-sm font-label text-label-sm transition-colors duration-quiet-snap ${
-              theme === 'noir'
-                ? 'bg-surface text-graphite editorial-shadow'
-                : 'text-stone-grey hover:text-graphite'
-            }`}
-          >
-            B&amp;W
-          </button>
-        </div>
+          {theme === 'noir' ? (
+            <>
+              <Sun className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+              <span className="font-label text-label-md">Light</span>
+            </>
+          ) : (
+            <>
+              <Moon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+              <span className="font-label text-label-md">Dark</span>
+            </>
+          )}
+        </button>
 
         <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-container text-on-emerald-container font-label text-label-sm">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-muted" aria-hidden="true" />
@@ -86,6 +86,28 @@ export default function Navbar({
           />
           <span className="font-label text-label-md">{loading ? 'Syncing...' : 'Sync All'}</span>
         </button>
+
+        {authSession && (
+          <button
+            type="button"
+            onClick={onSignOut}
+            title={isGuest ? 'Sign in or create account' : `Signed in as ${authSession.name} — Sign out`}
+            aria-label={isGuest ? 'Sign in' : 'Sign out'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface border border-hairline hover:bg-surface-subtle text-graphite transition-colors duration-quiet-snap"
+          >
+            {isGuest ? (
+              <>
+                <LogIn className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                <span className="hidden sm:inline font-label text-label-md">Sign In</span>
+              </>
+            ) : (
+              <>
+                <LogOut className="w-3.5 h-3.5 text-stone-grey" aria-hidden="true" />
+                <span className="hidden sm:inline font-label text-label-md">Sign Out</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </header>
   );

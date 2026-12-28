@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
-import { WORKSPACE_ITEMS } from './SideRail';
+import { WORKSPACE_ITEMS, GUEST_ALLOWED_VIEWS } from './SideRail';
 import { animateModalEnter } from '../utils/motion';
 
 export default function CommandPaletteModal({
@@ -9,6 +9,7 @@ export default function CommandPaletteModal({
   onNavigate,
   skills = [],
   onSelectSkill,
+  isGuest = false,
 }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
@@ -28,10 +29,13 @@ export default function CommandPaletteModal({
 
   const matchedWorkspaces = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return WORKSPACE_ITEMS.filter(
+    const baseItems = isGuest
+      ? WORKSPACE_ITEMS.filter((item) => GUEST_ALLOWED_VIEWS.has(item.id))
+      : WORKSPACE_ITEMS;
+    return baseItems.filter(
       (item) => !q || item.label.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, isGuest]);
 
   const matchedSkills = useMemo(() => {
     const q = query.trim().toLowerCase();

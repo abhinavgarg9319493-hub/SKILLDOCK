@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 @layer base {
-  /* Default Theme: PORCELAIN (from code.html) */
+  /* Default Theme: BRIGHT ORANGE & GRAYISH BLACK (Noir) */
   :root,
-  [data-theme='porcelain'] {
-    --c-porcelain: 247 245 240;
-    --c-surface: 255 255 255;
-    --c-subtle: 242 241 236;
-    --c-hover: 233 231 224;
-    --c-primary: 55 48 163;
-    --c-on-primary: 255 255 255;
-    --c-primary-bg: 232 230 255;
-    --c-on-primary-bg: 30 27 75;
-    --c-emerald: 47 111 85;
-    --c-emerald-bg: 227 242 235;
-    --c-on-emerald-bg: 11 59 39;
-    --c-amber-bg: 254 243 199;
-    --c-on-amber-bg: 120 53 15;
-    --c-graphite: 27 28 25;
-    --c-stone: 95 94 91;
-    --c-stone-muted: 119 119 115;
-    --c-hairline: 228 226 221;
-    --c-hairline-strong: 200 198 194;
+  [data-theme='noir'] {
+    --c-porcelain: 22 23 27;
+    --c-surface: 31 32 38;
+    --c-subtle: 41 43 50;
+    --c-hover: 54 42 34;
+    --c-primary: 255 136 17;
+    --c-on-primary: 12 12 14;
+    --c-primary-bg: 78 36 8;
+    --c-on-primary-bg: 255 214 153;
+    --c-emerald: 255 165 64;
+    --c-emerald-bg: 62 30 10;
+    --c-on-emerald-bg: 255 226 179;
+    --c-amber-bg: 72 36 10;
+    --c-on-amber-bg: 255 214 153;
+    --c-graphite: 250 250 252;
+    --c-stone: 180 182 188;
+    --c-stone-muted: 130 132 140;
+    --c-hairline: 58 60 68;
+    --c-hairline-strong: 210 92 20;
 
     --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
@@ -31,30 +31,33 @@
     --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Theme: NOIR (Black & White Monochrome) */
-  [data-theme='noir'] {
-    --c-porcelain: 8 8 8;
-    --c-surface: 17 17 17;
-    --c-subtle: 24 24 24;
-    --c-hover: 36 36 36;
-    --c-primary: 255 255 255;
-    --c-on-primary: 8 8 8;
-    --c-primary-bg: 38 38 38;
-    --c-on-primary-bg: 255 255 255;
-    --c-emerald: 229 229 229;
-    --c-emerald-bg: 28 28 28;
-    --c-on-emerald-bg: 245 245 245;
-    --c-amber-bg: 36 36 36;
-    --c-on-amber-bg: 245 245 245;
-    --c-graphite: 245 245 245;
-    --c-stone: 163 163 163;
-    --c-stone-muted: 115 115 115;
-    --c-hairline: 38 38 38;
-    --c-hairline-strong: 64 64 64;
+  /* Light Mode: Warm Porcelain & Orange */
+  [data-theme='porcelain'] {
+    --c-porcelain: 250 247 244;
+    --c-surface: 255 255 255;
+    --c-subtle: 245 240 235;
+    --c-hover: 255 237 213;
+    --c-primary: 234 88 12;
+    --c-on-primary: 255 255 255;
+    --c-primary-bg: 255 237 213;
+    --c-on-primary-bg: 124 45 18;
+    --c-emerald: 234 88 12;
+    --c-emerald-bg: 255 237 213;
+    --c-on-emerald-bg: 124 45 18;
+    --c-amber-bg: 254 243 199;
+    --c-on-amber-bg: 120 53 15;
+    --c-graphite: 24 24 27;
+    --c-stone: 95 90 86;
+    --c-stone-muted: 120 113 108;
+    --c-hairline: 231 224 218;
+    --c-hairline-strong: 205 194 185;
   }
 
   body {
     @apply bg-porcelain text-graphite font-body min-h-screen overflow-x-hidden antialiased;
+    background-image:
+      radial-gradient(circle at 18% 15%, rgba(145, 150, 165, 0.14), transparent 52%),
+      radial-gradient(circle at 82% 85%, rgba(255, 136, 17, 0.08), transparent 55%);
   }
 }
 
@@ -68,12 +71,14 @@
 
 .card-elevate {
   position: relative;
-  transition: transform 150ms var(--ease-enter), border-color 140ms ease-out, background-color 140ms ease-out;
+  transform-style: preserve-3d;
+  transition: transform 180ms var(--ease-enter), border-color 140ms ease-out, background-color 140ms ease-out, box-shadow 180ms ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card-elevate:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px) perspective(800px) rotateX(1.5deg);
+    box-shadow: 0 10px 28px -10px rgba(255, 136, 17, 0.36);
   }
 }
 
@@ -98,4 +103,19 @@
     transform: none !important;
     transition: border-color 150ms ease, background-color 150ms ease;
   }
+}
+
+/* Radial wave theme transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
